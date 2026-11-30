@@ -44,6 +44,7 @@ cd jestem-ok
 docker compose up -d          # starts PostgreSQL on localhost:5432
 cd backend
 ./mvnw spring-boot:run        # API on http://localhost:8080
+# Windows PowerShell: .\mvnw.cmd spring-boot:run
 ```
 
 Useful backend addresses when it runs:
