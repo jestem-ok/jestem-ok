@@ -43,7 +43,7 @@ git clone https://github.com/jestem-ok/jestem-ok.git
 cd jestem-ok
 docker compose up -d          # starts PostgreSQL on localhost:5432
 cd backend
-./mvnw spring-boot:run           # API on http://localhost:8080
+./mvnw spring-boot:run        # API on http://localhost:8080
 ```
 
 Useful backend addresses when it runs:
