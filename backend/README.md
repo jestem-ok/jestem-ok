@@ -7,7 +7,7 @@ Java 21 · Spring Boot 4.1 · Maven · PostgreSQL · Flyway
 ```bash
 docker compose up -d        # from the repository root: starts PostgreSQL
 cd backend
-./mvnw spring-boot:run
+./mvnw spring-boot:run      # Windows: .\mvnw.cmd spring-boot:run
 ```
 
 No docker compose? `./mvnw spring-boot:test-run` starts the app with a temporary database in Docker (data is lost on stop).
