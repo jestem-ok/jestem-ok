@@ -59,12 +59,15 @@ Commit often, in small steps:
 ```bash
 git status                       # see what changed
 git add mobile/app/index.tsx     # choose the files to commit
-git commit -m "Add Jestem OK button to senior home screen"
+git commit -m "feat: add Jestem OK button to senior home screen"
 ```
+
+We use [Conventional Commits](https://www.conventionalcommits.org/): `type: description`. The type is the same as your branch prefix from step 3: `feat`, `fix`, `docs` or `chore` (the branch says `feature/`, the commit says `feat`).
 
 A good commit message:
 
-- is in English and starts with a verb: *Add*, *Fix*, *Change*, *Remove*, *Update*;
+- is in English, for example `fix: show an error when the phone number is empty`;
+- has a description that starts with a lowercase verb: *add*, *fix*, *change*, *remove*, *update*;
 - says **what** changed, short (under ~70 characters);
 - is not "fix", "changes", "asdf" or "wip".
 
@@ -79,6 +82,8 @@ GitHub then shows a link to create a pull request. In the PR description:
 - write `Closes #42` so the issue closes automatically after merge;
 - describe what you did and how to test it;
 - add a screenshot for every UI change.
+
+The PR title follows the same rules as a commit message (step 4), for example `feat: add Jestem OK button to senior home screen`. With **Squash and merge** it becomes the commit message in `main`. When your branch has more than one commit, GitHub fills in the title from the branch name, so change it.
 
 Mark the PR as **Draft** if you want early feedback but are not finished.
 
