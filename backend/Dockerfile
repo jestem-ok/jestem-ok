@@ -1,10 +1,18 @@
 # Build stage: compile and package the application
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM eclipse-temurin:21-jdk AS build
 WORKDIR /app
+
+# Copy Maven Wrapper and project configuration
+COPY mvnw .
+COPY .mvn/ .mvn/
 COPY pom.xml .
-RUN mvn -B -q dependency:go-offline
+
+# Download dependencies using the Maven Wrapper
+RUN ./mvnw -B -q dependency:go-offline
+
+# Copy source code and build the application
 COPY src ./src
-RUN mvn -B -q package -DskipTests
+RUN ./mvnw -B -q package -DskipTests
 
 # Run stage: only the Java runtime and the jar
 FROM eclipse-temurin:21-jre

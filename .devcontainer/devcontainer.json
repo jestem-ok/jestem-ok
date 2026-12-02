@@ -4,8 +4,7 @@
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "21",
-      "jdkDistro": "tem",
-      "installMaven": true
+      "jdkDistro": "tem"
     },
     "ghcr.io/devcontainers/features/node:1": {
       "version": "lts"

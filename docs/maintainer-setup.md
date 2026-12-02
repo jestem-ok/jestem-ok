@@ -58,7 +58,7 @@ gh auth login
 
 ## 6. Small things
 
-- [ ] Add the Maven Wrapper: in `backend/` run `mvn -N wrapper:wrapper`, commit `mvnw`, `mvnw.cmd` and `.mvn/`, then change `mvn` to `./mvnw` in the CI workflow.
+- [x] Add the Maven Wrapper: in `backend/` run `mvn -N wrapper:wrapper`, commit `mvnw`, `mvnw.cmd` and `.mvn/`, then change `mvn` to `./mvnw` in the CI workflow.
 - [ ] Choose a **license** with the school (and later the city), e.g. MIT or EUPL-1.2, and add `LICENSE`. Without one, nobody else may legally reuse the code.
 
 ## First push
