@@ -5,13 +5,13 @@ Things that must be clicked in GitHub settings because they cannot live in the r
 ## 1. Organization
 
 - [ ] Apply for **GitHub Education** for teachers. It gives the organization GitHub Team for free (branch rules on private repos, more Actions minutes).
-- [ ] Organization **Settings → Member privileges**: base permission **Read**.
-- [ ] Create teams (**Teams → New team**):
+- [x] Organization **Settings → Member privileges**: base permission **Read**.
+- [x] Create teams (**Teams → New team**):
 
   | Team | Members | Repository role |
   |---|---|---|
-  | `maintainers` | tech lead, mobile lead | Admin |
-  | `backend` | tech lead (+ mobile lead as backup) | Write |
+  | `maintainers` | tech lead | Admin |
+  | `backend` | tech lead | Write |
   | `mobile` | mobile lead, mobile developer | Write |
   | `students` | all students | Write |
 
@@ -19,23 +19,23 @@ Things that must be clicked in GitHub settings because they cannot live in the r
 
 ## 2. Repository
 
-- [ ] Create `jestem-ok/jestem-ok`. **Public** is simplest: free branch rules, unlimited Actions minutes, and no personal data lives in the code. Choose private if the school or city prefers it.
-- [ ] Push this skeleton (see "First push" below).
-- [ ] **Settings → General → Pull Requests**: allow only **Squash merging**; enable **Automatically delete head branches**.
-- [ ] **Settings → General → Features**: Issues on, Wiki off (docs live in `docs/`).
+- [x] Create `jestem-ok/jestem-ok`. **Public** is simplest: free branch rules, unlimited Actions minutes, and no personal data lives in the code. Choose private if the school or city prefers it.
+- [x] Push this skeleton (see "First push" below).
+- [x] **Settings → General → Pull Requests**: allow only **Squash merging**; enable **Automatically delete head branches**.
+- [x] **Settings → General → Features**: Issues on, Wiki off (docs live in `docs/`).
 
 ## 3. Protect `main`
 
 **Settings → Rules → Rulesets → New branch ruleset**, target the default branch:
 
-- [ ] Restrict deletions; block force pushes.
-- [ ] Require a pull request before merging:
+- [x] Restrict deletions; block force pushes.
+- [x] Require a pull request before merging:
   - 1 required approval,
   - **Require review from Code Owners**,
   - dismiss stale approvals when new commits are pushed,
   - require conversation resolution.
-- [ ] Require status checks to pass: `Backend build and tests`, `Mobile lint and type check`. They appear in the list after CI has run once.
-- [ ] Bypass list: `maintainers` only, for emergencies.
+- [x] Require status checks to pass: `Backend build and tests`, `Mobile lint and type check`. They appear in the list after CI has run once.
+- [x] Bypass list: the **Repository admin** role, mode *For pull requests only*. Only `maintainers` has Admin. A maintainer uses it to merge their own PRs, because GitHub does not let authors approve their own PR.
 
 ## 4. Labels and starter issues
 
@@ -50,11 +50,9 @@ gh auth login
 
 **Organization → Projects → New project → Board**, name it *Jestem OK*:
 
-- [ ] Columns: **Backlog → Ready → In progress → Review → Done**.
-- [ ] Add an **Iteration** field, 1 week long.
-- [ ] Add a **Priority** field: must / should / could.
-- [ ] **Settings → Workflows**: auto-add issues from `jestem-ok/jestem-ok`; move to *Done* when closed; move to *Review* when a PR is opened.
-- [ ] Link the project to the repository (repository → **Projects** tab).
+- [x] Columns: **Backlog → Ready → In progress → Review → Done**.
+- [x] **Settings → Workflows**: auto-add issues from `jestem-ok/jestem-ok`; move to *Done* when closed; move to *Review* when a PR is linked to the issue.
+- [x] Link the project to the repository (repository → **Projects** tab).
 
 ## 6. Small things
 
