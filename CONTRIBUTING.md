@@ -87,6 +87,8 @@ The PR title follows the same rules as a commit message (step 4), for example `f
 
 Mark the PR as **Draft** if you want early feedback but are not finished.
 
+In **Assignees** on the right, assign yourself. The assignee is the person responsible for the PR until it is approved: answering review comments and pushing fixes. Usually that's going to be the author. If someone else takes over your PR and finishes it, assign them instead.
+
 ### 6. Review
 
 - The automatic checks (CI) must be green. Click **Details** to see what failed.
@@ -96,7 +98,7 @@ Mark the PR as **Draft** if you want early feedback but are not finished.
 
 ### 7. Merge
 
-After approval, the author clicks **Squash and merge**, then **Delete branch**. Move on to the next issue.
+After approval, a maintainer clicks **Squash and merge** and writes the final commit message, unless the maintainer says otherwise. The branch is deleted automatically. Move on to the next issue.
 
 ## If `main` changed while you worked
 
