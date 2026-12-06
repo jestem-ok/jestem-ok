@@ -13,3 +13,4 @@ Artsiom Rodchanka (@ArtemidasEnjoyer), student
 
 - Rafał Różycki (@RavRose), student developer, mobile
 - Stanislav Solovei (@StanislavSolovei), student developer, mobile
+- Mykyta Soloviov (@Kitaowl), student developer, mobile
