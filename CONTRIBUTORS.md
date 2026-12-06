@@ -10,10 +10,6 @@ Example: `- Anna Kowalska (@akowalska), student developer, mobile`
 
 ## People
 Artsiom Rodchanka (@ArtemidasEnjoyer), student
-
-<<<<<<< HEAD
-Mykyta Soloviov(@MykytaSoloviov), student developer, mobile
-=======
 - Rafał Różycki (@RavRose), student developer, mobile
 - Stanislav Solovei (@StanislavSolovei), student developer, mobile
->>>>>>> main
+- Mykyta Soloviov (@MykytaSoloviov), student developer, mobile
