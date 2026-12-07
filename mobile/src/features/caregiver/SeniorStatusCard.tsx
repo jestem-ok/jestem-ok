@@ -1,32 +1,38 @@
-
 import { StyleSheet, Text, View } from "react-native";
-import type { Senior } from "./mockData";
+import type { Senior } from "./types";
 
 type Props = {
   senior: Senior;
 };
 
+function getStatusMessage(senior: Senior): string {
+  switch (senior.status) {
+    case "confirmed":
+      return `${senior.name} ${senior.confirmationVerb} dziś o ${senior.confirmedAt}`;
+
+    case "pending":
+      return `${senior.name} jeszcze nie ${senior.confirmationVerb}`;
+
+    case "overdue":
+      return `Brak potwierdzenia od ${senior.alertAt}`;
+  }
+}
+
 const STATUS_CONFIG = {
   confirmed: {
     label: "Potwierdzono dzisiaj",
-    message: (senior: Senior) =>
-      `${senior.name} ${senior.confirmationVerb} dziś o ${senior.confirmedAt}`,
     icon: "✓",
     color: "#256a47",
     background: "#e3eee6",
   },
   pending: {
     label: "Oczekiwanie na potwierdzenie",
-    message: (senior: Senior) =>
-      `${senior.name} jeszcze nie ${senior.confirmationVerb}`,
     icon: "◷",
     color: "#555555",
     background: "#eeeeee",
   },
   overdue: {
     label: "Brak potwierdzenia",
-    message: (senior: Senior) =>
-      `Brak potwierdzenia od ${senior.alertAt}`,
     icon: "!",
     color: "#b42318",
     background: "#fde8e7",
@@ -52,7 +58,9 @@ export default function SeniorStatusCard({ senior }: Props) {
             { backgroundColor: status.color },
           ]}
         >
-          <Text style={styles.icon}>{status.icon}</Text>
+          <Text accessible={false} style={styles.icon}>
+            {status.icon}
+          </Text>
         </View>
 
         <View style={styles.statusContent}>
@@ -61,7 +69,7 @@ export default function SeniorStatusCard({ senior }: Props) {
           </Text>
 
           <Text style={styles.message}>
-            {status.message(senior)}
+            {getStatusMessage(senior)}
           </Text>
         </View>
       </View>

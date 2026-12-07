@@ -1,16 +1,7 @@
-export type ConfirmationStatus = "confirmed" | "pending" | "overdue";
+import type { Senior } from "./types";
 
-export type Senior = {
-  id: string;
-  name: string;
-  status: ConfirmationStatus;
-  confirmedAt?: string;
-  alertAt?: string;
-  confirmationVerb: "potwierdziła" | "potwierdził";
-};
-
-// Trzy scenariusze testowe dla dwóch podopiecznych.
-// Pozwolą one sprawdzić wszystkie trzy stany bez backendu.
+// Three test scenarios for two seniors.
+// They cover all three statuses without a backend.
 export const MOCK_SCENARIOS: Senior[][] = [
   [
     {
@@ -18,13 +9,13 @@ export const MOCK_SCENARIOS: Senior[][] = [
       name: "Mama",
       status: "confirmed",
       confirmedAt: "08:42",
-      confirmationVerb: "potwierdziła"
+      confirmationVerb: "potwierdziła",
     },
     {
       id: "tata",
       name: "Tata",
       status: "pending",
-      confirmationVerb: "potwierdził"
+      confirmationVerb: "potwierdził",
     },
   ],
   [
@@ -33,14 +24,14 @@ export const MOCK_SCENARIOS: Senior[][] = [
       name: "Mama",
       status: "overdue",
       alertAt: "12:00",
-      confirmationVerb: "potwierdziła"
+      confirmationVerb: "potwierdziła",
     },
     {
       id: "tata",
       name: "Tata",
       status: "confirmed",
       confirmedAt: "09:15",
-      confirmationVerb: "potwierdził"
+      confirmationVerb: "potwierdził",
     },
   ],
   [
@@ -48,14 +39,14 @@ export const MOCK_SCENARIOS: Senior[][] = [
       id: "mama",
       name: "Mama",
       status: "pending",
-      confirmationVerb: "potwierdziła"
+      confirmationVerb: "potwierdziła",
     },
     {
       id: "tata",
       name: "Tata",
       status: "overdue",
       alertAt: "12:00",
-      confirmationVerb: "potwierdził"
+      confirmationVerb: "potwierdził",
     },
   ],
 ];

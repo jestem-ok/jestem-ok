@@ -1,7 +1,4 @@
-
-import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  AppState,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -9,51 +6,24 @@ import {
   View,
 } from "react-native";
 
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import useSeniorStatuses from "../features/caregiver/useSeniorStatuses";
 import SeniorStatusCard from "../features/caregiver/SeniorStatusCard";
-import { MOCK_SCENARIOS } from "../features/caregiver/mockData";
 
 export default function CaregiverHomeScreen() {
-  const [scenarioIndex, setScenarioIndex] = useState(0);
-  const [refreshing, setRefreshing] = useState(false);
-
-  const seniors = MOCK_SCENARIOS[scenarioIndex];
-
-  const refreshStatuses = useCallback(() => {
-    setRefreshing(true);
-
-    setScenarioIndex((currentIndex) => {
-      return (currentIndex + 1) % MOCK_SCENARIOS.length;
-    });
-
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 500);
-  }, []);
-
-  const appState = useRef(AppState.currentState);
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener(
-      "change",
-      (nextAppState) => {
-        if (
-          appState.current?.match(/inactive|background/) &&
-          nextAppState === "active"
-        ) {
-          refreshStatuses();
-        }
-
-        appState.current = nextAppState;
-      },
-    );
-
-    return () => subscription.remove();
-  }, [refreshStatuses]);
+  const { seniors, refreshing, refreshStatuses } = useSeniorStatuses();
+  const insets = useSafeAreaInsets();
 
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        {
+          paddingTop: insets.top + 16,
+          paddingBottom: insets.bottom + 40,
+        },
+      ]}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
@@ -92,8 +62,6 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 24,
-    paddingTop: 64,
-    paddingBottom: 40,
   },
   header: {
     marginBottom: 28,
