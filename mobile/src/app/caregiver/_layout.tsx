@@ -5,7 +5,7 @@ export default function CaregiverLayout() {
     <Stack>
       <Stack.Screen
         name="index"
-        options={{ headerShown: false }}
+        options={{ headerShown: false }} //  disabled because it causes double top bar
       />
     </Stack>
   );
