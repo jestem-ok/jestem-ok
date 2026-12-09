@@ -1,16 +1,12 @@
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import {ScrollView, Text,} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function seniorHomeScreen() {
+export default function SeniorHomeScreen() {
+  const insets = useSafeAreaInsets()
   return (
-    <ScrollView>
-      <Text style={{fontSize: 24, fontWeight: "bold", marginBottom: 16, textAlign: "center" }}>
-        Senior Home Screen
+    <ScrollView contentContainerStyle={{ paddingTop: insets.top + 16 }}>
+      <Text>
+        Ekran seniora
       </Text>
     </ScrollView>
   );

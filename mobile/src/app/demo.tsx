@@ -1,8 +1,9 @@
-import { View,
-         Pressable,
-         Text,
-         StyleSheet
-} from 'react-native'
+import {
+  View,
+  Pressable,
+  Text,
+  StyleSheet
+} from "react-native";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -12,7 +13,7 @@ export default function RolePickerDemo() {
 
   return (
     <View
-      style={[styles.container, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 40 }]}
+      style={[styles.container, styles.content]}
     >
       <View style={[styles.header, { paddingTop: insets.top + 16 }, styles.content]}>
         <Text style={styles.appName}>Jestem OK</Text>
@@ -23,20 +24,22 @@ export default function RolePickerDemo() {
         <Pressable
           style={[styles.buttonBox]}
           onPress={() => router.push("/caregiver")}
+          accessibilityRole="button"
           >
-            <Text style={[styles.subtitle]}> Bliski </Text>
+            <Text style={[styles.subtitle]}>Bliski</Text>
           </Pressable>
         <Pressable
           style={[styles.buttonBox]}
           onPress={() => router.push("/senior")}
+          accessibilityRole="button"
           >
-            <Text style={[styles.subtitle]} > Senior </Text>
+            <Text style={[styles.subtitle]} >Senior</Text>
         </Pressable>
         </View>
       </View>
   </View>
   )
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -85,11 +88,5 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     color: "#555555",
-  },
-  footer: {
-    textAlign: "center",
-    color: "#555555",
-    fontSize: 13,
-    marginTop: 12,
   },
 });
