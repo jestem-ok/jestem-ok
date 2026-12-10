@@ -57,6 +57,8 @@ export default function SeniorStatusCard({ senior }: Props) {
             styles.iconContainer,
             { backgroundColor: status.color },
           ]}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
         >
           <Text accessible={false} style={styles.icon}>
             {status.icon}
