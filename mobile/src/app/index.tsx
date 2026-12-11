@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     color: "#555555",
   },
   list: {
-    gap: 4,
+    gap: 16,
   },
   footer: {
     textAlign: "center",
