@@ -84,7 +84,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
     borderRadius: 24,
     padding: 20,
-    marginBottom: 16,
     borderWidth: 1,
     borderColor: "#e6e4de",
   },
