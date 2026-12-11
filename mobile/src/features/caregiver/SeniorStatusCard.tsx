@@ -60,7 +60,7 @@ export default function SeniorStatusCard({ senior }: Props) {
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
-          <Text accessible={false} style={styles.icon}>
+          <Text style={styles.icon}>
             {status.icon}
           </Text>
         </View>
