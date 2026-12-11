@@ -1,10 +1,10 @@
 import { Stack } from "expo-router";
 
-export default function RootLayout() {
+export default function DemoLayout() {
   return (
     <Stack>
       <Stack.Screen
-        name="index"
+        name="demo"
         options={{ headerShown: false }}
       />
     </Stack>

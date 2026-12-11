@@ -7,8 +7,8 @@ import {
 } from "react-native";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import useSeniorStatuses from "../features/caregiver/useSeniorStatuses";
-import SeniorStatusCard from "../features/caregiver/SeniorStatusCard";
+import useSeniorStatuses from "../../features/caregiver/useSeniorStatuses";
+import SeniorStatusCard from "../../features/caregiver/SeniorStatusCard";
 
 export default function CaregiverHomeScreen() {
   const { seniors, refreshing, refreshStatuses } = useSeniorStatuses();
